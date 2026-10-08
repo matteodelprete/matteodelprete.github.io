@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <link rel="stylesheet" type="text/css" href="fonts.css">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contatti - Matteo Del Prete</title>
+</head>
+
+<body>
+
+  <div class="globalbox">
+
+    <div class="head code">
+      <h2>Contatti</h2>
+      <a class="lang small button" href="en/contact.html">switch to English</a>
+    </div>
+
+    <div class="pad contact-pad">
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="contact-form"
+      >
+        <input type="hidden" name="form-name" value="contact">
+
+        <p class="hidden">
+          <label>
+            Non compilare questo campo:
+            <input name="bot-field" type="text">
+          </label>
+        </p>
+
+        <p>
+          <label>
+            Inserisci email o numero di telefono*
+            <input type="text" name="contact" required>
+          </label>
+        </p>
+
+        <p>
+          <label>
+            Il tuo messaggio
+            <textarea name="message"></textarea>
+          </label>
+        </p>
+
+        <p>
+          <button type="submit" class="code">Invia</button>
+        </p>
+      </form>
+
+      <p class="privacy small">
+        *I dati forniti saranno utilizzati esclusivamente per rispondere al messaggio. Per maggiori informazioni, consulta l'<a class="code button" href="privacy.html">informativa sulla privacy</a>.
+      </p>
+    </div>
+
+
+    <p class="foot code">
+      <a class="button" href="index.html">Home</a>
+      ·
+      <a class="button" href="tutoring.html">Didattica</a>
+      ·
+      <a class="button nowrap" href="about.html">Chi sono</a>
+      ·
+      <span class="current button" aria-current="page">Contatti</span>
+    </p>
+
+  </div>
+
+</body>

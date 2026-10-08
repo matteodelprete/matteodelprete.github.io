@@ -1,0 +1,172 @@
+/* GENERAL DESIGN */
+:root {
+  --header-color: #fbccaa;
+  --footer-color: #99DFEB;
+  --link-color: #f7f3e8;
+  --page-color: #f7f3e8;
+  --border-size: 8px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page-color);
+}
+
+.globalbox {
+  width: min(800px, 100%);
+  height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: var(--border-size);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--page-color);
+}
+
+
+/* CONTENT AREA */
+.pad {
+  padding: 0 20px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-pad {
+  display: flex;
+  flex-direction: column;
+}
+
+.homepage-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+
+/* HEADER DESIGN */
+.head {
+  background-color: var(--header-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 5px;
+}
+
+.head h2 {
+  margin: 0;
+}
+
+.small {
+  font-size: smaller;
+}
+
+.big {
+  font-size: larger;
+}
+
+.bold {
+  font-weight: bolder;
+}
+
+h3 {
+  margin-bottom: 0.2em;
+}
+
+
+/* LANGUAGE SELECTOR and NO WRAP */
+.lang {
+  text-align: right;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+
+/* FOOTER DESIGN */
+.foot {
+  font-size: 100%;
+  background-color: var(--footer-color);
+  text-align: right;
+  margin-bottom: 0;
+}
+
+
+/* BUTTONS */
+.button {
+  font-family: "Noto Sans Mono", monospace;
+  text-decoration: underline;
+}
+
+.button::before {
+  content: "[";
+}
+
+.button::after {
+  content: "]";
+}
+
+
+/* LINKS */
+a,
+a:visited {
+  color: #222;
+  background-color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover,
+.current {
+  color: var(--link-color);
+  background-color: #222;
+  text-decoration: none;
+}
+
+
+/* CONTACT FORM */
+.contact-form label {
+  display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.15cm 0.2cm;
+  margin-top: 0.25cm;
+  font-family: "Noto Sans Mono", monospace;
+  letter-spacing: -0.03em;
+}
+
+.contact-form input {
+}
+
+.contact-form textarea {
+  height: 5cm;
+  resize: vertical;
+}
+
+.contact-form button {
+  padding: 0.2cm 0.5cm;
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+}
+
+.privacy {
+  margin-top: auto;
+}
