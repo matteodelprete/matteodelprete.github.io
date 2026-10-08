@@ -55,6 +55,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding-left: 5px;
+  margin: 0;
+  margin-bottom: var(--border-size);
 }
 
 .head h2 {
@@ -93,7 +95,8 @@ h3 {
   font-size: 100%;
   background-color: var(--footer-color);
   text-align: right;
-  margin-bottom: 0;
+  margin: 0;
+  margin-top: var(--border-size);
 }
 
 
