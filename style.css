@@ -1,37 +1,128 @@
-/* GENERAL DESIGN */
+
+/* =========================================
+   COLOR PALETTE
+   Modifica i colori soltanto in questa sezione
+   ========================================= */
+
 :root {
-  --header-color: #fbccaa;
+
+  /* GENERAL */
+  --ink: #292923;
+  --shadow-color: rgba(34, 34, 34, 0.16);
+
+  /* GLOBAL BOX */
+  --outside-color: #DCD7CB;
+  --page-color: #F7F4E9;
+  --box-border: #292923;
+  --box-shadow: rgba(34, 34, 34, 0.16);
+  --box-inset: rgba(34, 34, 34, 0.04);
+
+  /* HEADER AND FOOTER */
+  --header-color: #F7CDAC;
+  --header-border: #D6A27E;
+  --header-border-dark: #BD8968;
+
   --footer-color: #99DFEB;
-  --link-color: #f7f3e8;
-  --page-color: #f7f3e8;
-  --border-size: 8px;
+  --footer-border: #78B8C3;
+  --footer-border-dark: #5C929D;
+
+  /* LINKS AND INTERACTION */
+  --link-color: #E5E2C5;
+  --content-link-color: #F2D98F;
+  --link-text-color: #292923;
+  --link-hover-color: #292923;
+  --link-hover-text-color: #F7F4E9;
+
+  /* STANDARD CARD */
+  --card-color: #FFFEFA;
+  --card-border: #AAA69B;
+  --card-shadow: #C4C0B5;
+
+  /* CARD ACCENTS */
+  --accent-red: #DC8066;
+  --accent-blue: #70A6A3;
+  --accent-yellow: #D9AA4F;
+  --accent-green: #8CA77B;
+
+  /* CONTACT CARD */
+  --contact-color: #FFFEFA;
+  --contact-border: #AAA69B;
+  --contact-shadow: #C4C0B5;
+
+  /* SCROLLBAR */
+  --scrollbar-track: #F7F4E9;
+  --scrollbar-thumb: #BDB9AE;
+  --scrollbar-thumb-hover: #99958A;
 }
 
+
+/* =========================================
+   GENERAL DESIGN
+   ========================================= */
+
 body {
+  box-sizing: border-box;
   margin: 0;
-  background-color: var(--page-color);
+  padding: clamp(5px, 1vw, 12px);
+  min-height: 100dvh;
+  background: var(--outside-color);
+  color: var(--ink);
+  font-family: "Noto Sans", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .globalbox {
-  width: min(800px, 100%);
-  height: 100dvh;
+  width: min(940px, 100%);
+  min-height: calc(100dvh - clamp(10px, 2vw, 24px));
   margin: 0 auto;
   box-sizing: border-box;
-  padding: var(--border-size);
+  padding: clamp(12px, 1.5vw, 20px);
+
   display: flex;
   flex-direction: column;
+  gap: clamp(10px, 1.4vw, 15px);
+
   background-color: var(--page-color);
+  border: 2px solid var(--box-border);
+  box-shadow:
+    7px 7px 0 var(--box-shadow),
+    inset 0 0 0 3px var(--box-inset);
 }
 
 
-/* CONTENT AREA */
+/* =========================================
+   CONTENT AREA
+   ========================================= */
+
 .pad {
-  padding: 0 20px;
+  padding: 12px 20px 0;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+.pad::-webkit-scrollbar {
+  width: 8px;
+}
+.pad::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+.pad::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+.pad::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.pad a:not(.button),
+.pad a:not(.button):visited {
+  background-color: var(--content-link-color);
 }
 
 .contact-pad {
@@ -48,15 +139,29 @@ body {
 }
 
 
-/* HEADER DESIGN */
+/* =========================================
+   HEADER DESIGN
+   ========================================= */
+
+.head,
+.foot {
+  box-sizing: border-box;
+  border: 1px solid;
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
 .head {
   background-color: var(--header-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-left: 5px;
   margin: 0;
-  margin-bottom: var(--border-size);
+  border-color:
+    var(--header-border)
+    var(--header-border-dark)
+    var(--header-border-dark)
+    var(--header-border);
+  padding: 5px 10px;
 }
 
 .head h2 {
@@ -80,7 +185,10 @@ h3 {
 }
 
 
-/* LANGUAGE SELECTOR and NO WRAP */
+/* =========================================
+   LANGUAGE SELECTOR AND NO WRAP
+   ========================================= */
+
 .lang {
   text-align: right;
 }
@@ -90,17 +198,28 @@ h3 {
 }
 
 
-/* FOOTER DESIGN */
+/* =========================================
+   FOOTER DESIGN
+   ========================================= */
+
 .foot {
   font-size: 100%;
   background-color: var(--footer-color);
   text-align: right;
   margin: 0;
-  margin-top: var(--border-size);
+  border-color:
+    var(--footer-border)
+    var(--footer-border-dark)
+    var(--footer-border-dark)
+    var(--footer-border);
+  padding: 5px 10px;
 }
 
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+   ========================================= */
+
 .button {
   font-family: "Noto Sans Mono", monospace;
   text-decoration: underline;
@@ -115,23 +234,29 @@ h3 {
 }
 
 
-/* LINKS */
+/* =========================================
+   LINKS
+   ========================================= */
+
 a,
 a:visited {
-  color: #222;
+  color: var(--link-text-color);
   background-color: var(--link-color);
   text-decoration: none;
 }
 
 a:hover,
 .current {
-  color: var(--link-color);
-  background-color: #222;
+  color: var(--link-hover-text-color);
+  background-color: var(--link-hover-color);
   text-decoration: none;
 }
 
 
-/* CONTACT FORM */
+/* =========================================
+   CONTACT FORM
+   ========================================= */
+
 .contact-form label {
   display: block;
 }
@@ -145,9 +270,6 @@ a:hover,
   margin-top: 0.25cm;
   font-family: "Noto Sans Mono", monospace;
   letter-spacing: -0.03em;
-}
-
-.contact-form input {
 }
 
 .contact-form textarea {
@@ -172,4 +294,76 @@ a:hover,
 
 .privacy {
   margin-top: auto;
+}
+
+
+/* =========================================
+   STANDARD CARD
+   ========================================= */
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  background: var(--card-color);
+  border: 1px solid var(--card-border);
+  border-left: 7px solid var(--card-border);
+  box-shadow: 2px 2px 0 var(--card-shadow);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   CARD COLOR VARIANTS
+   ========================================= */
+
+.card--red {
+  border-left-color: var(--accent-red);
+}
+
+.card--blue {
+  border-left-color: var(--accent-blue);
+}
+
+.card--yellow {
+  border-left-color: var(--accent-yellow);
+}
+
+.card--green {
+  border-left-color: var(--accent-green);
+}
+
+
+/* =========================================
+   CONTACT CARD
+   ========================================= */
+
+.contact-card {
+  box-sizing: border-box;
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: 26px;
+  margin-bottom: 12px;
+  padding: 20px;
+  background: var(--contact-color);
+  border: 1px solid var(--contact-border);
+  box-shadow: 2px 2px 0 var(--contact-shadow);
+}
+
+.contact-card p:first-child {
+  margin-top: 0;
+}
+
+.contact-card p:last-child {
+  margin-bottom: 0;
 }
